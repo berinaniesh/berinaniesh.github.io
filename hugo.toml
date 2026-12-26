@@ -1,3 +1,6 @@
+# GitHub Pages base URL (deployed by GitHub Actions).
+# deploy.sh overrides this with --baseURL https://berinaniesh.xyz/ for the
+# self-hosted site.
 baseURL = "https://berinaniesh.github.io"
 languageCode = "en-us"
 title = "Berin's Webpage"
