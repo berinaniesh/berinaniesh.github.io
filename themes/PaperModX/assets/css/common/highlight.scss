@@ -1,4 +1,6 @@
-@import '../lib/chroma-light';
+@use 'sass:meta';
+
+@include meta.load-css('../lib/chroma-light');
 
 // for github theme, add a background color
 .chroma {
@@ -6,5 +8,5 @@
 }
 
 .dark {
-  @import '../lib/chroma-dark';
+  @include meta.load-css('../lib/chroma-dark');
 }
