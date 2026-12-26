@@ -17,20 +17,22 @@ REMOTE="${REMOTE:-berinaniesh.xyz}"
 REMOTE_DIR="${REMOTE_DIR:-/srv/berinaniesh.xyz/public}"
 TOOLS="$(cd "$ROOT/.." && pwd)/.tools"
 
-# Prefer the pinned local Hugo/Dart Sass used by preview.sh; fall back to PATH.
+# Use HUGO from the environment, then Hugo from PATH, then the local binary.
 if [ -z "${HUGO:-}" ]; then
-  if [ -x "$TOOLS/hugo" ]; then
+  if command -v hugo >/dev/null 2>&1; then
+    HUGO="$(command -v hugo)"
+  elif [ -x "$TOOLS/hugo" ]; then
     HUGO="$TOOLS/hugo"
-  else
-    HUGO="$(command -v hugo || true)"
   fi
 fi
 if [ -z "$HUGO" ] || [ ! -x "$HUGO" ]; then
-  echo "error: hugo not found (install it or place a binary in $TOOLS/hugo)" >&2
+  echo "error: hugo not found (install Hugo or set HUGO)" >&2
   exit 1
 fi
 
-if [ -x "$TOOLS/dart-sass/sass" ]; then
+# Hugo's css.Sass needs Dart Sass on PATH; fall back to the local copy.
+if ! command -v sass >/dev/null 2>&1 && ! command -v dart-sass >/dev/null 2>&1 \
+  && [ -x "$TOOLS/dart-sass/sass" ]; then
   export PATH="$TOOLS/dart-sass:$PATH"
 fi
 

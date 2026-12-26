@@ -2,7 +2,7 @@
 # deploy.sh overrides this with --baseURL https://berinaniesh.xyz/ for the
 # self-hosted site.
 baseURL = "https://berinaniesh.github.io"
-languageCode = "en-us"
+locale = "en-us"
 title = "Berin's Webpage"
 theme = "PaperModX"
 enableRobotsTXT = true
